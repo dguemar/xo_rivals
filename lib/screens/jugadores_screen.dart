@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../constantes/app_assets.dart';
 
-class JugadoresScreen extends StatelessWidget {
+class JugadoresScreen extends StatefulWidget {
    
   const JugadoresScreen({Key? key}) : super(key: key);
-  
+
+  @override
+  State<JugadoresScreen> createState() => _JugadoresScreenState();
+}
+
+class _JugadoresScreenState extends State<JugadoresScreen> {
+  final formKey=GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,6 +42,54 @@ class JugadoresScreen extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: Colors.white
                   ),
+                ),
+                Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.40),
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(color: Colors.white, width: 1.5),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Jugador 1',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                            TextFormField(
+                              decoration: InputDecoration(
+                                hintText: 'Nombre del Jugador 1'
+                              ),
+                              validator: (value) {
+                                if(value!.isEmpty){
+                                  return 'Introduce un nombre';
+                                }
+                              },
+                            ),
+                            Text(
+                              'Elige tu avatar',
+                              style: TextStyle(fontSize: 14, color: Colors.white70),
+                            ),
+                            Row(
+                              children: [
+                                
+                              ],
+                            )
+                          ],
+                        ),
+                      )
+                    ],
+                  )
                 )
               ],
             ),
