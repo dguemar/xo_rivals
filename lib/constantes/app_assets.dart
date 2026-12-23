@@ -16,10 +16,26 @@ class AppAssets(){
   static const String avatarPajaro='assets/avatares/pajaro.png';
   static const String avatarAlien='assets/avatares/alien.png';
 
+  static const List<String> avatares = [
+    avatarPirata,
+    avatarRobot,
+    avatarPulpo,
+    avatarPajaro,
+    avatarAlien,
+  ];
+
   //Mapas
   static const String mapBarco='assets/mapas/barco.png';
   static const String mapDojo='assets/mapas/dojo.png';
   static const String mapVolcan='assets/mapas/volcan.png';
   static const String mapColiseo='assets/mapas/coliseo.png';
-  static const String mapCiudadFuturista='assets/mapas/ciudad_futurista.png';
+  static const String mapCyber='assets/mapas/cyber.png';
+
+  static const List<String> mapas = [
+    mapBarco,
+    mapDojo,
+    mapVolcan,
+    mapColiseo,
+    mapCyber,
+  ];
 }
