@@ -1,0 +1,1 @@
+export 'package:xo_rivals/constantes/app_assets.dart';
