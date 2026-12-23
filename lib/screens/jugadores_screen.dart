@@ -55,7 +55,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                     color: Colors.white
                   ),
                 ),
-                SizedBox(height: 10,),
+                SizedBox(height: 15,),
                 Form(
                   key: formKey,
                   child: Column(
@@ -130,7 +130,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                         ),
                       ),
 
-                      SizedBox(height: 10,),
+                      SizedBox(height: 15,),
 
                       //-------------------------------------------------------------------------------------------------------------------
                       //Tarjeta Jugador 2
@@ -201,7 +201,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(height: 10,),
+                      SizedBox(height: 15,),
                       //-------------------------------------------------------------------------------------------------------------------
                       //Tarjeta Mapas
                       //-------------------------------------------------------------------------------------------------------------------
@@ -244,6 +244,18 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               ],
                             )
                           ],
+                        ),
+                      ),
+                      SizedBox(height: 10,),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: TextButton(
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              print(formValues.toString());
+                            }
+                          },
+                          child: const Text('Comenzar juego'),
                         ),
                       ),
                     ],
