@@ -1,13 +1,12 @@
 class AppAssets(){
   //Fondos
-  static const String homeLight='assets/fondos/home_light.png';
-  static const String homeDark='assets/fondos/home_dark.png';
-  static const String setupLight='assets/fondos/setup_light.png';
-  static const String setupDark='assets/fondos/setup_dark.png';
+  static const String homeLight='assets/fondos/home_light.jpeg';
+  static const String homeDark='assets/fondos/home_dark.jpeg';
+  static const String setupLight='assets/fondos/setup_light.jpeg';
+  static const String setupDark='assets/fondos/setup_dark.jpeg';
 
   //Logos
-  static const String logoLight='assets/logo/logo_light.png';
-  static const String logoDark='assets/logo/logo_dark.png';
+  static const String logoLight='assets/logo/logo.png';
 
   //Avatares
   static const String avatarPirata='assets/avatares/pirata.png';
@@ -25,11 +24,11 @@ class AppAssets(){
   ];
 
   //Mapas
-  static const String mapBarco='assets/mapas/barco.png';
-  static const String mapDojo='assets/mapas/dojo.png';
-  static const String mapVolcan='assets/mapas/volcan.png';
-  static const String mapColiseo='assets/mapas/coliseo.png';
-  static const String mapCyber='assets/mapas/cyber.png';
+  static const String mapBarco='assets/mapas/barco.jpeg';
+  static const String mapDojo='assets/mapas/dojo.jpeg';
+  static const String mapVolcan='assets/mapas/volcan.jpeg';
+  static const String mapColiseo='assets/mapas/coliseo.jpeg';
+  static const String mapCyber='assets/mapas/cyber.jpeg';
 
   static const List<String> mapas = [
     mapBarco,
