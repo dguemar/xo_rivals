@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
-import 'package:xo_rivals/screens/jugadores_screen.dart';
+import 'package:xo_rivals/screens/screens.dart';
 
 class HomeScreen extends StatelessWidget {
    

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-
 import '../constantes/app_assets.dart';
+import 'package:xo_rivals/screens/screens.dart';
+
 
 class JugadoresScreen extends StatefulWidget {
    
@@ -14,12 +15,12 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
   final formKey=GlobalKey<FormState>();
   
   final Map<String,String> formValues={
-      'n1':"",
-      'a1':AppAssets.avatarPirata,
-      'n2':"",
-      'a2':AppAssets.avatarRobot,
-      'fm':AppAssets.figMapBarco,
-      'm':AppAssets.mapBarco
+      'nombreJ1':"",
+      'avatarJ1':AppAssets.avatarPirata,
+      'nombreJ2':"",
+      'avatarJ2':AppAssets.avatarRobot,
+      'figMapa':AppAssets.figMapBarco,
+      'mapaFondo':AppAssets.mapBarco
     };
 
   @override
@@ -87,7 +88,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               decoration: InputDecoration(
                                 hintText: 'Nombre del Jugador 1'
                               ),
-                              onChanged: (value) => formValues['n1'] = value,
+                              onChanged: (value) => formValues['nombreJ1'] = value,
                               validator: (value) {
                                 if(value!.isEmpty){
                                   return 'Introduce un nombre';
@@ -105,17 +106,17 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               children: [
                                 for(final a in AppAssets.avatares)
                                   Opacity(
-                                    opacity: a==formValues['a2'] ? 0.3:1.0,
+                                    opacity: a==formValues['avatarJ2'] ? 0.3:1.0,
                                     child: CircleAvatar(
                                       backgroundImage: AssetImage(a),
-                                      radius: a==formValues['a1'] ? 35:30,
+                                      radius: a==formValues['avatarJ1'] ? 35:30,
                                       backgroundColor: Colors.transparent,
                                       child: InkWell(
                                         onTap: () {
-                                          if(a==formValues['a2']){
+                                          if(a==formValues['avatarJ2']){
                                             null;
                                           }else{
-                                            formValues['a1']=a;
+                                            formValues['avatarJ1']=a;
                                             setState(() {
                                               
                                             });
@@ -159,7 +160,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               decoration: InputDecoration(
                                 hintText: 'Nombre del Jugador 2'
                               ),
-                              onChanged: (value) => formValues['n2'] = value,
+                              onChanged: (value) => formValues['nombreJ2'] = value,
                               validator: (value) {
                                 if(value!.isEmpty){
                                   return 'Introduce un nombre';
@@ -177,17 +178,17 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               children: [
                                 for(final a in AppAssets.avatares)
                                   Opacity(
-                                    opacity: a==formValues['a1'] ? 0.3:1.0,
+                                    opacity: a==formValues['avatarJ1'] ? 0.3:1.0,
                                     child: CircleAvatar(
                                       backgroundImage: AssetImage(a),
-                                      radius: a==formValues['a2'] ? 35:30,
+                                      radius: a==formValues['avatarJ2'] ? 35:30,
                                       backgroundColor: Colors.transparent,
                                       child: InkWell(
                                         onTap: () {
-                                          if(a==formValues['a1']){
+                                          if(a==formValues['avatarJ1']){
                                             null;
                                           }else{
-                                            formValues['a2']=a;
+                                            formValues['avatarJ2']=a;
                                             setState(() {
                                               
                                             });
@@ -232,13 +233,13 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                   GestureDetector(
                                     onTap: () {
                                       setState(() {
-                                        formValues['fm'] = AppAssets.figMapas[i];
-                                        formValues['m'] = AppAssets.mapas[i];
+                                        formValues['figMapa'] = AppAssets.figMapas[i];
+                                        formValues['mapaFondo'] = AppAssets.mapas[i];
                                       });
                                     },
                                     child: Image.asset(
                                       AppAssets.figMapas[i], 
-                                      height: AppAssets.figMapas[i] == formValues['fm'] ? 70:60,
+                                      height: AppAssets.figMapas[i] == formValues['figMapa'] ? 70:60,
                                     ),
                                   ),
                               ],
@@ -252,7 +253,13 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                         child: TextButton(
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
-                              print(formValues.toString());
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => JuegoScreen(
+                                nombreJ1: formValues['nombreJ1']!, 
+                                avatarJ1: formValues['avatarJ1']!, 
+                                nombreJ2: formValues['nombreJ2']!, 
+                                avatarJ2: formValues['avatarJ2']!, 
+                                mapaFondo: formValues['mapaFondo']!
+                              ),));
                             }
                           },
                           child: const Text('Comenzar juego'),
