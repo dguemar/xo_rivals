@@ -12,6 +12,13 @@ class JugadoresScreen extends StatefulWidget {
 
 class _JugadoresScreenState extends State<JugadoresScreen> {
   final formKey=GlobalKey<FormState>();
+  
+  final Map<String,String> formValues={
+      'n1':"",
+      'a1':AppAssets.avatarPirata,
+      'n2':"",
+      'a2':AppAssets.avatarRobot,
+    };
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +54,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                   key: formKey,
                   child: Column(
                     children: [
+                      //-------------------------------------------------------------------------------------------------------------------
+                      //Tarjeta Jugador 1
+                      //-------------------------------------------------------------------------------------------------------------------
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
@@ -81,13 +91,36 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               style: TextStyle(fontSize: 14, color: Colors.white70),
                             ),
                             Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
+                                for(final a in AppAssets.avatares)
+                                  Opacity(
+                                    opacity: a==formValues['a2'] ? 0.3:1.0,
+                                    child: CircleAvatar(
+                                      backgroundImage: AssetImage(a),
+                                      radius: a==formValues['a1'] ? 35:30,
+                                      backgroundColor: Colors.transparent,
+                                      child: InkWell(
+                                        onTap: () {
+                                          if(a==formValues['a2']){
+                                            null;
+                                          }else{
+                                            formValues['a1']=a;
+                                            setState(() {
+                                              
+                                            });
+                                          }
+                                        },
+                                      ),
+                                    
+                                    ),
+                                  )
                                 
                               ],
                             )
                           ],
                         ),
-                      )
+                      ),
                     ],
                   )
                 )
