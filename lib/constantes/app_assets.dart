@@ -23,16 +23,31 @@ class AppAssets{
     avatarAlien,
   ];
 
+  //Figuras de Mapas
+  static const String figMapBarco='assets/figuras_mapas/figMapBarco.png';
+  static const String figMapJapon='assets/figuras_mapas/figMapJapon.png';
+  static const String figMapVolcan='assets/figuras_mapas/figMapVolcan.png';
+  static const String figMapColiseo='assets/figuras_mapas/figMapColiseo.png';
+  static const String figMapCyber='assets/figuras_mapas/figMapCyber.png';
+
+  static const List<String> figMapas = [
+    figMapBarco,
+    figMapJapon,
+    figMapVolcan,
+    figMapColiseo,
+    figMapCyber,
+  ];
+
   //Mapas
   static const String mapBarco='assets/mapas/barco.jpeg';
-  static const String mapDojo='assets/mapas/dojo.jpeg';
+  static const String mapJapon='assets/mapas/japon.jpeg';
   static const String mapVolcan='assets/mapas/volcan.jpeg';
   static const String mapColiseo='assets/mapas/coliseo.jpeg';
   static const String mapCyber='assets/mapas/cyber.jpeg';
 
   static const List<String> mapas = [
     mapBarco,
-    mapDojo,
+    mapJapon,
     mapVolcan,
     mapColiseo,
     mapCyber,

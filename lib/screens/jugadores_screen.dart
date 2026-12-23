@@ -18,6 +18,8 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
       'a1':AppAssets.avatarPirata,
       'n2':"",
       'a2':AppAssets.avatarRobot,
+      'fm':AppAssets.figMapBarco,
+      'm':AppAssets.mapBarco
     };
 
   @override
@@ -46,7 +48,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                 ),
                 //Image.asset(AppAssets.logo, height: 110,),
                 Text(
-                  'Configura los jugadores',
+                  'Configura tu partida',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -129,7 +131,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                       ),
 
                       SizedBox(height: 10,),
-                      
+
                       //-------------------------------------------------------------------------------------------------------------------
                       //Tarjeta Jugador 2
                       //-------------------------------------------------------------------------------------------------------------------
@@ -194,6 +196,51 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                       ),
                                     ),
                                   )
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 10,),
+                      //-------------------------------------------------------------------------------------------------------------------
+                      //Tarjeta Mapas
+                      //-------------------------------------------------------------------------------------------------------------------
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.40),
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(color: Colors.white, width: 1.5),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Mapa',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 10,),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                for (int i = 0; i < AppAssets.figMapas.length; i++)
+                                  GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        formValues['fm'] = AppAssets.figMapas[i];
+                                        formValues['m'] = AppAssets.mapas[i];
+                                      });
+                                    },
+                                    child: Image.asset(
+                                      AppAssets.figMapas[i], 
+                                      height: AppAssets.figMapas[i] == formValues['fm'] ? 70:60,
+                                    ),
+                                  ),
                               ],
                             )
                           ],
