@@ -1,4 +1,4 @@
-class AppAssets(){
+class AppAssets{
   //Fondos
   static const String homeLight='assets/fondos/home_light.jpeg';
   static const String homeDark='assets/fondos/home_dark.jpeg';
@@ -6,7 +6,7 @@ class AppAssets(){
   static const String setupDark='assets/fondos/setup_dark.jpeg';
 
   //Logos
-  static const String logoLight='assets/logo/logo.png';
+  static const String logo='assets/logo/logo.png';
 
   //Avatares
   static const String avatarPirata='assets/avatares/pirata.png';
