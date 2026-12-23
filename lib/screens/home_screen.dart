@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
+import 'package:xo_rivals/screens/jugadores_screen.dart';
 
 class HomeScreen extends StatelessWidget {
    
@@ -42,7 +43,7 @@ class HomeScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
-                  onPressed: () => {}, 
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen())), 
                   child: Row(
                     children: [
                       Icon(Icons.sports_esports, size: 30,),
