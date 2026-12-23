@@ -76,20 +76,24 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                 color: Colors.white,
                               ),
                             ),
+                            SizedBox(height: 10,),
                             TextFormField(
                               decoration: InputDecoration(
                                 hintText: 'Nombre del Jugador 1'
                               ),
+                              onChanged: (value) => formValues['n1'] = value,
                               validator: (value) {
                                 if(value!.isEmpty){
                                   return 'Introduce un nombre';
                                 }
                               },
                             ),
+                            SizedBox(height: 10,),
                             Text(
                               'Elige tu avatar',
                               style: TextStyle(fontSize: 14, color: Colors.white70),
                             ),
+                            SizedBox(height: 10,),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -112,10 +116,8 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                           }
                                         },
                                       ),
-                                    
                                     ),
                                   )
-                                
                               ],
                             )
                           ],
