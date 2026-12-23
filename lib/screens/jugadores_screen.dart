@@ -34,14 +34,17 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
             child: Column(
               children: [
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     IconButton(
                       onPressed: () => Navigator.pop(context), 
                       icon: Icon(Icons.arrow_back, size: 30,)
-                    )
+                    ),
+                    Image.asset(AppAssets.logo, height: 60,),
+                    SizedBox(width: 40,)
                   ],
                 ),
-                Image.asset(AppAssets.logo, height: 110,),
+                //Image.asset(AppAssets.logo, height: 110,),
                 Text(
                   'Configura los jugadores',
                   style: TextStyle(
@@ -50,6 +53,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                     color: Colors.white
                   ),
                 ),
+                SizedBox(height: 10,),
                 Form(
                   key: formKey,
                   child: Column(
@@ -110,6 +114,78 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                             null;
                                           }else{
                                             formValues['a1']=a;
+                                            setState(() {
+                                              
+                                            });
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  )
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(height: 10,),
+                      
+                      //-------------------------------------------------------------------------------------------------------------------
+                      //Tarjeta Jugador 2
+                      //-------------------------------------------------------------------------------------------------------------------
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.40),
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(color: Colors.white, width: 1.5),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Jugador 2',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 10,),
+                            TextFormField(
+                              decoration: InputDecoration(
+                                hintText: 'Nombre del Jugador 2'
+                              ),
+                              onChanged: (value) => formValues['n2'] = value,
+                              validator: (value) {
+                                if(value!.isEmpty){
+                                  return 'Introduce un nombre';
+                                }
+                              },
+                            ),
+                            SizedBox(height: 10,),
+                            Text(
+                              'Elige tu avatar',
+                              style: TextStyle(fontSize: 14, color: Colors.white70),
+                            ),
+                            SizedBox(height: 10,),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                for(final a in AppAssets.avatares)
+                                  Opacity(
+                                    opacity: a==formValues['a1'] ? 0.3:1.0,
+                                    child: CircleAvatar(
+                                      backgroundImage: AssetImage(a),
+                                      radius: a==formValues['a2'] ? 35:30,
+                                      backgroundColor: Colors.transparent,
+                                      child: InkWell(
+                                        onTap: () {
+                                          if(a==formValues['a1']){
+                                            null;
+                                          }else{
+                                            formValues['a2']=a;
                                             setState(() {
                                               
                                             });
