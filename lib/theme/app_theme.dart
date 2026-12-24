@@ -12,6 +12,7 @@ class AppTheme {
           minimumSize: Size(double.infinity, 50),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
+
           ),
           textStyle: TextStyle(
             fontSize: 18,

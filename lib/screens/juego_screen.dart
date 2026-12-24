@@ -32,7 +32,7 @@ class _JuegoScreenState extends State<JuegoScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => Navigator.pop(context), 
+                    onPressed: () => {}, 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)
@@ -96,6 +96,27 @@ class _JuegoScreenState extends State<JuegoScreen> {
                     ),
                     );
                   },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: Row(
+                  spacing: 15,
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => {}, 
+                        child: Text('Reiniciar juego')
+                      )
+                    ),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.pop(context), 
+                        child: Text('Volver al menú'),
+                        style: ElevatedButton.styleFrom(minimumSize: Size(double.infinity, 50)),
+                      )
+                    )
+                  ],
                 ),
               )
             ],
