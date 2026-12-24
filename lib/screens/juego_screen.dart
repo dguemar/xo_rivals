@@ -32,14 +32,14 @@ class _JuegoScreenState extends State<JuegoScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => {}, 
+                    onPressed: () => Navigator.pop(context), 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)
                 ],
               ),
-              Image.asset(AppAssets.logo, height: 150,),
-              SizedBox(height: 30,),
+              Image.asset(AppAssets.logo, height: 100,),
+              SizedBox(height: 20,),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                 decoration: BoxDecoration(
@@ -65,6 +65,37 @@ class _JuegoScreenState extends State<JuegoScreen> {
                       ),
                     )
                   ],
+                ),
+              ),
+              SizedBox(height: 10,),
+              //-------------------------------------------------------------------------------------------------------------------
+              //Tablero
+              //-------------------------------------------------------------------------------------------------------------------
+              AspectRatio( //Obliga a que todo lo que tenga dentro mantenga la misma proporción
+                aspectRatio: 1, //El ancho es igual que el alto, guarda proporción 1:1 en cualquier tamaño de pantalla.
+                child: GridView.builder(
+                  physics: const NeverScrollableScrollPhysics(), // Evita que el tablero haga scroll
+                  padding: EdgeInsets.all(5),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3, //3 columnas por fila
+                    crossAxisSpacing: 5,
+                    mainAxisSpacing:5,
+                  ),
+                  itemCount: 9, //Se van a crear 9 casillas
+                  itemBuilder: (context, index) {
+                    return FloatingActionButton(
+                      heroTag: 'casilla_$index', //No entiendo muy bien su funcionamiento pero evita que pete al entrar
+                      onPressed: () => {},
+                      backgroundColor: Colors.black.withValues(alpha: 0.50),
+                      shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(
+                        color: Colors.white70,
+                        width: 1.5,
+                      ),
+                    ),
+                    );
+                  },
                 ),
               )
             ],
