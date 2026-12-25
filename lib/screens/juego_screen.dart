@@ -21,6 +21,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
   bool turno=true;
   List<int> fichasJ1=[];
   List<int> fichasJ2=[];
+  int intentosJ1=0;
+  int intentosJ2=0;
 
   late AnimationController _blinkController;
   late Animation<double> _blinkAnimation;
@@ -66,9 +68,84 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
 
       if (ganador!=0){
         casillasGanadoras=c;
+        final String nombre=ganador==1 ? widget.nombreJ1 : widget.nombreJ2;
+        final String avatar=ganador==1 ? widget.avatarJ1 : widget.avatarJ2;
+        mostrarGanador(nombre, avatar);
         break;
       }
     }
+  }
+
+  void mostrarGanador(String nombre, String avatar){
+    int intentos;
+    if(nombre==widget.nombreJ1){
+      intentos=intentosJ1;
+    }else{
+      intentos=intentosJ2;
+    }
+    showDialog(
+      context: context, 
+      barrierDismissible: false,
+      barrierColor: Colors.transparent,
+      builder: (context) {
+        return AlertDialog(
+          alignment: Alignment.bottomCenter,
+          backgroundColor: Colors.black.withValues(alpha: 0.90),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: const BorderSide(color: Colors.white, width: 1.5),
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+          contentPadding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
+          actionsPadding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(avatar, height: 100,),
+              Text('¡Tenemos un ganador!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 25)),
+              Text('$nombre ha ganado en $intentos movimientos', style: TextStyle(color: Colors.white,))
+            ],
+          ),
+          actions: [
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      tablero= [null, null, null, null, null, null, null, null, null];
+                      turno=true;
+                      casillasGanadoras=[];
+                      fichasJ1=[];
+                      fichasJ2=[];
+                      intentosJ1=0;
+                      intentosJ2=0;
+                      setState(() {});
+                    }, 
+                    child: Text('Jugar de nuevo')
+                  ),
+                ),
+                SizedBox(width: 10,),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                    }, 
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(0, 44),
+                    ),
+                    child: Text('Volver al menú')
+                  ),
+                )
+              ],
+            ),
+            
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -152,6 +229,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                             }
                             tablero[index]=1;
                             fichasJ1.add(index);
+                            intentosJ1++;
                           }else{
                             if(fichasJ2.length==3){
                               tablero[fichasJ2[0]]=null;
@@ -159,9 +237,13 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                             }
                             tablero[index]=2;
                             fichasJ2.add(index);
+                            intentosJ2++;
                           }
                           compruebaGanador();
-                          turno=!turno;
+                          if (casillasGanadoras.isEmpty){
+                            turno=!turno;
+                          }
+                          
                           setState(() {});
                         }
                       },
@@ -202,6 +284,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                           casillasGanadoras=[];
                           fichasJ1=[];
                           fichasJ2=[];
+                          intentosJ1=0;
+                          intentosJ2=0;
                           setState(() {});
                         },
                         child: Text('Reiniciar juego')
