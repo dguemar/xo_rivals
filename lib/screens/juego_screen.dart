@@ -14,13 +14,37 @@ class JuegoScreen extends StatefulWidget {
   State<JuegoScreen> createState() => _JuegoScreenState();
 }
 
-class _JuegoScreenState extends State<JuegoScreen> {
+class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStateMixin{
   List<int?> tablero=[null, null, null, null, null, null, null, null, null,];
   final List<List<int>> combinacionesGanadoras= [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
   List<int> casillasGanadoras=[];
   bool turno=true;
   List<int> fichasJ1=[];
   List<int> fichasJ2=[];
+
+  late AnimationController _blinkController;
+
+  @override
+  void initState() {
+    super.initState();
+    _blinkController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    )..repeat(reverse: true); // Va de opaco a transparente y vuelve en bucle
+  }
+
+  @override
+  void dispose() {
+    _blinkController.dispose();
+    super.dispose();
+  }
+
+  bool parpadea(int index) {
+    if(casillasGanadoras.isNotEmpty) return false;
+    if(turno && fichasJ1.length == 3 && fichasJ1[0] == index) return true;
+    if(!turno && fichasJ2.length == 3 && fichasJ2[0] == index) return true;
+    return false;
+  }
 
   void compruebaGanador(){
     int ganador=0;
@@ -42,6 +66,7 @@ class _JuegoScreenState extends State<JuegoScreen> {
   Widget build(BuildContext context) {
     String jugadorActual=turno ? widget.nombreJ1 : widget.nombreJ2;
     String avatarActual=turno ? widget.avatarJ1 : widget.avatarJ2;
+    
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -144,7 +169,12 @@ class _JuegoScreenState extends State<JuegoScreen> {
                         ? null 
                         : Padding(
                           padding: const EdgeInsets.all(10),
-                          child: Image.asset(tablero[index]==1 ? widget.avatarJ1 : widget.avatarJ2),
+                          child: parpadea(index) 
+                            ? FadeTransition(
+                                opacity: _blinkController,
+                                child: Image.asset(tablero[index]==1 ? widget.avatarJ1 : widget.avatarJ2,),
+                              )
+                            : Image.asset(tablero[index]==1 ? widget.avatarJ1 : widget.avatarJ2),
                         ),
                     );
                   },
