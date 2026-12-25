@@ -15,9 +15,14 @@ class JuegoScreen extends StatefulWidget {
 }
 
 class _JuegoScreenState extends State<JuegoScreen> {
-  late final jugadorPrueba=widget.nombreJ1;
+  List<int?> tablero=[null, null, null, null, null, null, null, null, null,];
+  final List<List<int>> combinacionesGanadoras= [[0,1,2], [3,4,5], [6,7,8], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
+  bool turno=true;
+
   @override
   Widget build(BuildContext context) {
+    String jugadorActual=turno ? widget.nombreJ1 : widget.nombreJ2;
+    String avatarActual=turno ? widget.avatarJ1 : widget.avatarJ2;
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -53,11 +58,11 @@ class _JuegoScreenState extends State<JuegoScreen> {
                     CircleAvatar(
                       radius: 18,
                       backgroundColor: Colors.transparent,
-                      backgroundImage: AssetImage(widget.avatarJ1),
+                      backgroundImage: AssetImage(avatarActual),
                     ),
                     SizedBox(width: 10,),
                     Text(
-                      'Turno de $jugadorPrueba',
+                      'Turno de $jugadorActual',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -85,15 +90,31 @@ class _JuegoScreenState extends State<JuegoScreen> {
                   itemBuilder: (context, index) {
                     return FloatingActionButton(
                       heroTag: 'casilla_$index', //No entiendo muy bien su funcionamiento pero evita que pete al entrar
-                      onPressed: () => {},
+                      onPressed: () {
+                        if (tablero[index]==null){
+                          if(turno){
+                            tablero[index]=1;
+                          }else{
+                            tablero[index]=2;
+                          }
+                          turno=!turno;
+                          setState(() {});
+                        }
+                      },
                       backgroundColor: Colors.black.withValues(alpha: 0.50),
                       shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(
-                        color: Colors.white70,
-                        width: 1.5,
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(
+                          color: Colors.white70,
+                          width: 1.5,
+                        ),
                       ),
-                    ),
+                      child: tablero[index]==null 
+                        ? null 
+                        : Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Image.asset(tablero[index]==1 ? widget.avatarJ1 : widget.avatarJ2),
+                        ),
                     );
                   },
                 ),
