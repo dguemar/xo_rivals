@@ -19,6 +19,8 @@ class _JuegoScreenState extends State<JuegoScreen> {
   final List<List<int>> combinacionesGanadoras= [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
   List<int> casillasGanadoras=[];
   bool turno=true;
+  List<int> fichasJ1=[];
+  List<int> fichasJ2=[];
 
   void compruebaGanador(){
     int ganador=0;
@@ -110,9 +112,19 @@ class _JuegoScreenState extends State<JuegoScreen> {
                       onPressed: () {
                         if (tablero[index]==null && casillasGanadoras.isEmpty){
                           if(turno){
+                            if(fichasJ1.length==3){
+                              tablero[fichasJ1[0]]=null;
+                              fichasJ1.removeAt(0);
+                            }
                             tablero[index]=1;
+                            fichasJ1.add(index);
                           }else{
+                            if(fichasJ2.length==3){
+                              tablero[fichasJ2[0]]=null;
+                              fichasJ2.removeAt(0);
+                            }
                             tablero[index]=2;
+                            fichasJ2.add(index);
                           }
                           compruebaGanador();
                           turno=!turno;
@@ -149,6 +161,8 @@ class _JuegoScreenState extends State<JuegoScreen> {
                           tablero= [null, null, null, null, null, null, null, null, null];
                           turno=true;
                           casillasGanadoras=[];
+                          fichasJ1=[];
+                          fichasJ2=[];
                           setState(() {});
                         },
                         child: Text('Reiniciar juego')
