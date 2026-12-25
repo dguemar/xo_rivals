@@ -70,7 +70,11 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
         casillasGanadoras=c;
         final String nombre=ganador==1 ? widget.nombreJ1 : widget.nombreJ2;
         final String avatar=ganador==1 ? widget.avatarJ1 : widget.avatarJ2;
-        mostrarGanador(nombre, avatar);
+        Future.delayed(const Duration(milliseconds: 1000), () {
+          if (mounted) {
+            mostrarGanador(nombre, avatar);
+          }
+        });
         break;
       }
     }
@@ -90,7 +94,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
       builder: (context) {
         return AlertDialog(
           alignment: Alignment.bottomCenter,
-          backgroundColor: Colors.black.withValues(alpha: 0.90),
+          backgroundColor: Colors.black,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: const BorderSide(color: Colors.white, width: 1.5),
