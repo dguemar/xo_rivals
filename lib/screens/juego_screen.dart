@@ -17,6 +17,7 @@ class JuegoScreen extends StatefulWidget {
 class _JuegoScreenState extends State<JuegoScreen> {
   List<int?> tablero=[null, null, null, null, null, null, null, null, null,];
   final List<List<int>> combinacionesGanadoras= [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
+  List<int> casillasGanadoras=[];
   bool turno=true;
 
   void compruebaGanador(){
@@ -27,10 +28,13 @@ class _JuegoScreenState extends State<JuegoScreen> {
       }else if (tablero[c[0]]==2 && tablero[c[1]]==2 && tablero[c[2]]==2){
         ganador=2;
       }
-    }
-    if (ganador!=0){
-      String nGanador= ganador==1 ? widget.nombreJ1 : widget.nombreJ2;
-      print('Ha ganado $nGanador');
+
+      if (ganador!=0){
+        casillasGanadoras=c;
+        String nGanador= ganador==1 ? widget.nombreJ1 : widget.nombreJ2;
+        print('Ha ganado $nGanador');
+        break;
+      }
     }
   }
 
@@ -117,13 +121,14 @@ class _JuegoScreenState extends State<JuegoScreen> {
                           setState(() {});
                         }
                       },
-                      backgroundColor: Colors.black.withValues(alpha: 0.50),
+                      backgroundColor: casillasGanadoras.contains(index)
+                          ? Colors.green.withValues(alpha: 0.70)
+                          : Colors.black.withValues(alpha: 0.50),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        side: BorderSide(
-                          color: Colors.white70,
-                          width: 1.5,
-                        ),
+                        side: casillasGanadoras.contains(index)
+                          ? BorderSide(color: Colors.white, width: 2.5,)
+                          : BorderSide(color: Colors.white70, width: 1.5,)
                       ),
                       child: tablero[index]==null 
                         ? null 
@@ -145,6 +150,7 @@ class _JuegoScreenState extends State<JuegoScreen> {
                         onPressed:() {
                           tablero= [null, null, null, null, null, null, null, null, null];
                           turno=true;
+                          casillasGanadoras=[];
                           setState(() {});
                         },
                         child: Text('Reiniciar juego')
