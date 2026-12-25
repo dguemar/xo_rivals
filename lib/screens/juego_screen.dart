@@ -31,8 +31,6 @@ class _JuegoScreenState extends State<JuegoScreen> {
 
       if (ganador!=0){
         casillasGanadoras=c;
-        String nGanador= ganador==1 ? widget.nombreJ1 : widget.nombreJ2;
-        print('Ha ganado $nGanador');
         break;
       }
     }
@@ -108,9 +106,9 @@ class _JuegoScreenState extends State<JuegoScreen> {
                   itemCount: 9, //Se van a crear 9 casillas
                   itemBuilder: (context, index) {
                     return FloatingActionButton(
-                      heroTag: 'casilla_$index', //No entiendo muy bien su funcionamiento pero evita que pete al entrar
+                      heroTag: 'casilla_$index',
                       onPressed: () {
-                        if (tablero[index]==null){
+                        if (tablero[index]==null && casillasGanadoras.isEmpty){
                           if(turno){
                             tablero[index]=1;
                           }else{
