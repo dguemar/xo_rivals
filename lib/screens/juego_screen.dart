@@ -23,14 +23,23 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
   List<int> fichasJ2=[];
 
   late AnimationController _blinkController;
+  late Animation<double> _blinkAnimation;
 
   @override
   void initState() {
     super.initState();
     _blinkController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 700),
     )..repeat(reverse: true); // Va de opaco a transparente y vuelve en bucle
+
+    // Va suavemente de opaco (1.0) a semitransparente (0.35)
+    _blinkAnimation = Tween<double>(begin: 1.0, end: 0.20).animate(
+      CurvedAnimation(
+        parent: _blinkController,
+        curve: Curves.easeInOut,
+      ),
+    );
   }
 
   @override
@@ -171,7 +180,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                           padding: const EdgeInsets.all(10),
                           child: parpadea(index) 
                             ? FadeTransition(
-                                opacity: _blinkController,
+                                opacity: _blinkAnimation,
                                 child: Image.asset(tablero[index]==1 ? widget.avatarJ1 : widget.avatarJ2,),
                               )
                             : Image.asset(tablero[index]==1 ? widget.avatarJ1 : widget.avatarJ2),
