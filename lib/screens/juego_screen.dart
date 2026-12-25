@@ -16,8 +16,23 @@ class JuegoScreen extends StatefulWidget {
 
 class _JuegoScreenState extends State<JuegoScreen> {
   List<int?> tablero=[null, null, null, null, null, null, null, null, null,];
-  final List<List<int>> combinacionesGanadoras= [[0,1,2], [3,4,5], [6,7,8], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
+  final List<List<int>> combinacionesGanadoras= [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
   bool turno=true;
+
+  void compruebaGanador(){
+    int ganador=0;
+    for (final c in combinacionesGanadoras){
+      if(tablero[c[0]]==1 && tablero[c[1]]==1 && tablero[c[2]]==1){
+        ganador=1;
+      }else if (tablero[c[0]]==2 && tablero[c[1]]==2 && tablero[c[2]]==2){
+        ganador=2;
+      }
+    }
+    if (ganador!=0){
+      String nGanador= ganador==1 ? widget.nombreJ1 : widget.nombreJ2;
+      print('Ha ganado $nGanador');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +112,7 @@ class _JuegoScreenState extends State<JuegoScreen> {
                           }else{
                             tablero[index]=2;
                           }
+                          compruebaGanador();
                           turno=!turno;
                           setState(() {});
                         }
@@ -126,7 +142,11 @@ class _JuegoScreenState extends State<JuegoScreen> {
                   children: [
                     Expanded(
                       child: TextButton(
-                        onPressed: () => {}, 
+                        onPressed:() {
+                          tablero= [null, null, null, null, null, null, null, null, null];
+                          turno=true;
+                          setState(() {});
+                        },
                         child: Text('Reiniciar juego')
                       )
                     ),
