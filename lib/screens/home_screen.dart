@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
 import 'package:xo_rivals/screens/screens.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
    
   const HomeScreen({Key? key}) : super(key: key);
-  
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool mostrarDificultad=false;
+  String dificultad='medio';
+
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
@@ -57,7 +65,10 @@ class HomeScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
-                  onPressed: () => {}, 
+                  onPressed: () {
+                    mostrarDificultad=true;
+                    setState(() {});
+                  }, 
                   child: Row(
                     children: [
                       Icon(Icons.memory, size: 30,),
@@ -66,7 +77,77 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-              )
+              ),
+              if(mostrarDificultad) ...[
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.all(15),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white, width: 1.5),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Nivel de dificultad',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white
+                          ),
+                        ),
+                        SizedBox(height: 5,),
+                        Text(
+                          'Elige la dificultad para comenzar a jugar',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.white
+                          ),
+                        ),
+                        SizedBox(height: 15,),
+                        Container(
+                          width: double.infinity,
+                          child: SegmentedButton<String>(
+                            segments: [
+                              ButtonSegment<String>(
+                                value: 'facil',
+                                label: Text('Fácil')
+                              ),
+                              ButtonSegment<String>(
+                                value: 'medio',
+                                label: Text('Medio')
+                              ),
+                              ButtonSegment<String>(
+                                value: 'dificil',
+                                label: Text('Difícil')
+                              ),
+                            ], 
+                            selected: <String>{dificultad},
+                            onSelectionChanged: (Set<String> newSelection){
+                              
+                              dificultad=newSelection.first;
+                              setState(() {});
+
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(contraIA: true, dificultad: dificultad),));
+                            },
+                            style: SegmentedButton.styleFrom(
+                              selectedBackgroundColor:
+                                  Colors.white.withValues(alpha: 0.25),
+                              selectedForegroundColor: Colors.white,
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white),
+                            )
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                )
+              ]
             ],
           )
         ),

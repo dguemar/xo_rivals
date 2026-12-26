@@ -4,8 +4,10 @@ import 'package:xo_rivals/screens/screens.dart';
 
 
 class JugadoresScreen extends StatefulWidget {
+  final bool contraIA;
+  final String dificultad;
    
-  const JugadoresScreen({Key? key}) : super(key: key);
+  const JugadoresScreen({Key? key, this.contraIA=false, this.dificultad='medio'}) : super(key: key);
 
   @override
   State<JugadoresScreen> createState() => _JugadoresScreenState();
