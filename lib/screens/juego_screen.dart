@@ -7,8 +7,10 @@ class JuegoScreen extends StatefulWidget {
   final String nombreJ2;
   final String avatarJ2;
   final String mapaFondo;
+  final bool contraIA;
+  final String dificultad;
    
-  const JuegoScreen({Key? key, required this.nombreJ1, required this.avatarJ1, required this.nombreJ2, required this.avatarJ2, required this.mapaFondo}) : super(key: key);
+  const JuegoScreen({Key? key, required this.nombreJ1, required this.avatarJ1, required this.nombreJ2, required this.avatarJ2, required this.mapaFondo, required this.contraIA, required this.dificultad}) : super(key: key);
 
   @override
   State<JuegoScreen> createState() => _JuegoScreenState();

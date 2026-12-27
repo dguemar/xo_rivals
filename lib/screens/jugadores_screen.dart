@@ -150,7 +150,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Jugador 2',
+                              widget.contraIA ? 'Oponente IA' : 'Jugador 2',
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
@@ -158,17 +158,20 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               ),
                             ),
                             SizedBox(height: 10,),
-                            TextFormField(
-                              decoration: InputDecoration(
-                                hintText: 'Nombre del Jugador 2'
+                            if(widget.contraIA)
+                              Text('La IA jugará automáticamente')
+                            else
+                              TextFormField(
+                                decoration: InputDecoration(
+                                  hintText: 'Nombre del Jugador 2'
+                                ),
+                                onChanged: (value) => formValues['nombreJ2'] = value,
+                                validator: (value) {
+                                  if(value!.isEmpty){
+                                    return 'Introduce un nombre';
+                                  }
+                                },
                               ),
-                              onChanged: (value) => formValues['nombreJ2'] = value,
-                              validator: (value) {
-                                if(value!.isEmpty){
-                                  return 'Introduce un nombre';
-                                }
-                              },
-                            ),
                             SizedBox(height: 10,),
                             Text(
                               'Elige tu avatar',
@@ -191,9 +194,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                             null;
                                           }else{
                                             formValues['avatarJ2']=a;
-                                            setState(() {
-                                              
-                                            });
+                                            setState(() {});
                                           }
                                         },
                                       ),
@@ -258,9 +259,11 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               Navigator.push(context, MaterialPageRoute(builder: (context) => JuegoScreen(
                                 nombreJ1: formValues['nombreJ1']!, 
                                 avatarJ1: formValues['avatarJ1']!, 
-                                nombreJ2: formValues['nombreJ2']!, 
+                                nombreJ2: widget.contraIA ? 'IA' : formValues['nombreJ2']!, 
                                 avatarJ2: formValues['avatarJ2']!, 
-                                mapaFondo: formValues['mapaFondo']!
+                                mapaFondo: formValues['mapaFondo']!,
+                                contraIA: widget.contraIA,
+                                dificultad: widget.dificultad,
                               ),));
                             }
                           },
