@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
 
@@ -28,6 +30,40 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
 
   late AnimationController _blinkController;
   late Animation<double> _blinkAnimation;
+
+  void turnoIA() {
+    Future.delayed(const Duration(milliseconds: 1000), () {
+      // Si saliste de la pantalla o ya hay ganador, no hacemos nada
+      if (!mounted || casillasGanadoras.isNotEmpty) return;
+
+      // Guardamos los índices de las casillas vacías
+      List<int> vacias = [];
+      for (int i = 0; i < tablero.length; i++) {
+        if (tablero[i] == null) {
+          vacias.add(i);
+        }
+      }
+
+      if (vacias.isEmpty) return;
+
+      // Elegimos una casilla aleatoria (Nivel Fácil)
+      final int index = vacias[Random().nextInt(vacias.length)];
+
+      if (fichasJ2.length == 3) {
+        tablero[fichasJ2[0]] = null;
+        fichasJ2.removeAt(0);
+      }
+      tablero[index] = 2;
+      fichasJ2.add(index);
+      intentosJ2++;
+
+      compruebaGanador();
+      if (casillasGanadoras.isEmpty) {
+        turno = true; // Le devolvemos el turno al Jugador 1
+      }
+      setState(() {});
+    });
+  }
 
   @override
   void initState() {
@@ -227,6 +263,9 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                     return FloatingActionButton(
                       heroTag: 'casilla_$index',
                       onPressed: () {
+                        // Si es contra la IA y no es tu turno, ignoramos el toque
+                        if (widget.contraIA && !turno) return;
+
                         if (tablero[index]==null && casillasGanadoras.isEmpty){
                           if(turno){
                             if(fichasJ1.length==3){
@@ -248,6 +287,10 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                           compruebaGanador();
                           if (casillasGanadoras.isEmpty){
                             turno=!turno;
+                            // Si toca IA y nadie ha ganado aún, la llamamos
+                            if (widget.contraIA && !turno) {
+                              turnoIA();
+                            }
                           }
                           
                           setState(() {});
