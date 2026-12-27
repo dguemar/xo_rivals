@@ -130,14 +130,22 @@ class _HomeScreenState extends State<HomeScreen> {
                             ], 
                             selected: <String>{dificultad},
                             onSelectionChanged: (Set<String> newSelection){
-                              
-                              dificultad=newSelection.isEmpty ? dificultad : newSelection.first;
-                              mostrarDificultad=false;
-                              dificultad='medio';
-                              
-                              setState(() {});
+                              final String seleccionada = newSelection.isEmpty ? dificultad : newSelection.first;
+  
+                              Navigator.push(
+                                context, 
+                                MaterialPageRoute(
+                                  builder: (context) => JugadoresScreen(
+                                    contraIA: true, 
+                                    dificultad: seleccionada,
+                                  ),
+                                ),
+                              );
 
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(contraIA: true, dificultad: dificultad),));
+                              setState(() {
+                                mostrarDificultad = false;
+                                dificultad = 'medio';
+                              });
                             },
                             style: SegmentedButton.styleFrom(
                               selectedBackgroundColor: Colors.white.withValues(alpha: 0.25),

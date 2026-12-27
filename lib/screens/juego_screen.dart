@@ -32,6 +32,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
   late Animation<double> _blinkAnimation;
 
   void turnoIA() {
+    print('Dificultad actual: "${widget.dificultad}"');
     Future.delayed(const Duration(milliseconds: 1000), () {
       // Si saliste de la pantalla o ya hay ganador, no hacemos nada
       if (!mounted || casillasGanadoras.isNotEmpty) return;
@@ -46,8 +47,12 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
 
       if (vacias.isEmpty) return;
 
-      // Elegimos una casilla aleatoria (Nivel Fácil)
-      final int index = vacias[Random().nextInt(vacias.length)];
+      final int index;
+      if(widget.dificultad=='dificil'){
+        index=_mejorMovimientoIA(vacias);
+      }else{
+        index=vacias[Random().nextInt(vacias.length)];
+      }
 
       if (fichasJ2.length == 3) {
         tablero[fichasJ2[0]] = null;
@@ -63,6 +68,121 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
       }
       setState(() {});
     });
+  }
+
+  /// Devuelve el mejor índice de casilla posible para la IA (Jugador 2)
+  int _mejorMovimientoIA(List<int> vacias) {
+    int mejorPuntuacion = -1000;
+    int mejorMovimiento = vacias.first;
+
+    // Profundidad máxima de búsqueda (6 turnos hacia adelante).
+    // Con 3 fichas por jugador, profundidad 6 evita bucles infinitos y es rapidísimo.
+    const int maxProfundidad = 6;
+
+    for (final mov in vacias) {
+      // Clonamos el estado actual para simular sin tocar la UI
+      List<int?> simTablero = List.from(tablero);
+      List<int> simJ1 = List.from(fichasJ1);
+      List<int> simJ2 = List.from(fichasJ2);
+
+      // Simulamos el movimiento de la IA (2)
+      if (simJ2.length == 3) {
+        simTablero[simJ2[0]] = null;
+        simJ2.removeAt(0);
+      }
+      simTablero[mov] = 2;
+      simJ2.add(mov);
+
+      int puntuacion = _minimax(
+        simTablero,
+        simJ1,
+        simJ2,
+        maxProfundidad - 1,
+        false, // Ahora le toca simular al Jugador 1 (minimizar)
+        -1000,
+        1000,
+      );
+
+      if (puntuacion > mejorPuntuacion) {
+        mejorPuntuacion = puntuacion;
+        mejorMovimiento = mov;
+      }
+    }
+
+    return mejorMovimiento;
+  }
+
+  /// Algoritmo Minimax con poda Alfa-Beta adaptado a la regla de las 3 fichas
+  int _minimax(
+    List<int?> t,
+    List<int> j1,
+    List<int> j2,
+    int profundidad,
+    bool esTurnoIA,
+    int alfa,
+    int beta,
+  ) {
+    int ganador = _evaluarGanador(t);
+    // Si gana la IA, cuanto antes gane (mayor profundidad restante), mejor puntuación
+    if (ganador == 2) return 100 + profundidad;
+    // Si gana el humano, cuanto más tarde gane, "menos malo"
+    if (ganador == 1) return -100 - profundidad;
+    // Si llegamos al límite de profundidad sin ganador, empate técnico
+    if (profundidad == 0) return 0;
+
+    List<int> vacias = [];
+    for (int i = 0; i < 9; i++) {
+      if (t[i] == null) vacias.add(i);
+    }
+
+    if (esTurnoIA) {
+      int maxEval = -1000;
+      for (final mov in vacias) {
+        List<int?> sigT = List.from(t);
+        List<int> sigJ2 = List.from(j2);
+
+        if (sigJ2.length == 3) {
+          sigT[sigJ2[0]] = null;
+          sigJ2.removeAt(0);
+        }
+        sigT[mov] = 2;
+        sigJ2.add(mov);
+
+        int eval = _minimax(sigT, List.from(j1), sigJ2, profundidad - 1, false, alfa, beta);
+        maxEval = max(maxEval, eval);
+        alfa = max(alfa, eval);
+        if (beta <= alfa) break; // Poda beta
+      }
+      return maxEval;
+    } else {
+      int minEval = 1000;
+      for (final mov in vacias) {
+        List<int?> sigT = List.from(t);
+        List<int> sigJ1 = List.from(j1);
+
+        if (sigJ1.length == 3) {
+          sigT[sigJ1[0]] = null;
+          sigJ1.removeAt(0);
+        }
+        sigT[mov] = 1;
+        sigJ1.add(mov);
+
+        int eval = _minimax(sigT, sigJ1, List.from(j2), profundidad - 1, true, alfa, beta);
+        minEval = min(minEval, eval);
+        beta = min(beta, eval);
+        if (beta <= alfa) break; // Poda alfa
+      }
+      return minEval;
+    }
+  }
+
+  /// Comprueba ganador en un tablero simulado sin afectar a la UI ni a los diálogos
+  int _evaluarGanador(List<int?> t) {
+    for (final c in combinacionesGanadoras) {
+      if (t[c[0]] == 1 && t[c[1]] == 1 && t[c[2]] == 1) return 1;
+      if (t[c[0]] == 2 && t[c[1]] == 2 && t[c[2]] == 2) return 2;
+    }
+    return 0;
   }
 
   @override
