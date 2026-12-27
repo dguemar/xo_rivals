@@ -50,6 +50,14 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
       final int index;
       if(widget.dificultad=='dificil'){
         index=_mejorMovimientoIA(vacias);
+
+      }else if (widget.dificultad=='medio') {
+        // Modo medio: 60% de probabilidad de jugar óptimo, 40% aleatorio
+        if (Random().nextDouble() < 0.6) {
+          index = _mejorMovimientoIA(vacias);
+        } else {
+          index = vacias[Random().nextInt(vacias.length)];
+        }
       }else{
         index=vacias[Random().nextInt(vacias.length)];
       }
