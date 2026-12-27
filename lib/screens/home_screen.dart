@@ -113,6 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Container(
                           width: double.infinity,
                           child: SegmentedButton<String>(
+                            emptySelectionAllowed: true,
                             segments: [
                               ButtonSegment<String>(
                                 value: 'facil',
@@ -130,7 +131,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             selected: <String>{dificultad},
                             onSelectionChanged: (Set<String> newSelection){
                               
-                              dificultad=newSelection.first;
+                              dificultad=newSelection.isEmpty ? dificultad : newSelection.first;
+                              mostrarDificultad=false;
+                              dificultad='medio';
+                              
                               setState(() {});
 
                               Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(contraIA: true, dificultad: dificultad),));
