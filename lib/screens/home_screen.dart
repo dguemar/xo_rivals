@@ -66,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
                   onPressed: () {
-                    mostrarDificultad=true;
+                    mostrarDificultad=!mostrarDificultad;
                     setState(() {});
                   }, 
                   child: Row(
@@ -76,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text('Contra la IA')
                     ],
                   ),
+                  style: mostrarDificultad ? ElevatedButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.25)) : null,
                 ),
               ),
               if(mostrarDificultad) ...[
@@ -135,8 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(contraIA: true, dificultad: dificultad),));
                             },
                             style: SegmentedButton.styleFrom(
-                              selectedBackgroundColor:
-                                  Colors.white.withValues(alpha: 0.25),
+                              selectedBackgroundColor: Colors.white.withValues(alpha: 0.25),
                               selectedForegroundColor: Colors.white,
                               foregroundColor: Colors.white,
                               side: const BorderSide(color: Colors.white),
