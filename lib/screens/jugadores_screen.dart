@@ -34,6 +34,8 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      //Evita que la pantalla se encoja y que produzca un movimiento del fondo y un overflow con el teclado
+      resizeToAvoidBottomInset: false,
       body: Container(
         width: double.infinity,
         height: double.infinity,
