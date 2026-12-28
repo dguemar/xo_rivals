@@ -276,8 +276,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(avatar, height: 100,),
-              Text('¡Tenemos un ganador!', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25)),
-              Text('$nombre ha ganado en $intentos movimientos',)
+              Text(AppTextos.get(widget.idioma, 'tenemos_ganador'), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25)),
+              Text('$nombre ${AppTextos.get(widget.idioma, 'ha_ganado_en')} $intentos ${AppTextos.get(widget.idioma, 'movimientos')}')
             ],
           ),
           actions: [
@@ -296,7 +296,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                       intentosJ2=0;
                       setState(() {});
                     }, 
-                    child: Text('Jugar de nuevo')
+                    child: Text(AppTextos.get(widget.idioma, 'jugar_de_nuevo'))
                   ),
                 ),
                 SizedBox(width: 10,),
@@ -310,7 +310,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(0, 44),
                     ),
-                    child: Text('Volver al menú')
+                    child: Text(AppTextos.get(widget.idioma, 'volver_menu'))
                   ),
                 )
               ],
@@ -366,7 +366,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                     ),
                     SizedBox(width: 10,),
                     Text(
-                      'Turno de $jugadorActual',
+                      '${AppTextos.get(widget.idioma, 'turno_de')} $jugadorActual',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -471,13 +471,13 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                           intentosJ2=0;
                           setState(() {});
                         },
-                        child: Text('Reiniciar juego')
+                        child: Text(AppTextos.get(widget.idioma, 'reiniciar_juego'))
                       )
                     ),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () => Navigator.pop(context), 
-                        child: Text('Volver al menú'),
+                        child: Text(AppTextos.get(widget.idioma, 'volver_menu')),
                         style: ElevatedButton.styleFrom(minimumSize: Size(double.infinity, 50)),
                       )
                     )

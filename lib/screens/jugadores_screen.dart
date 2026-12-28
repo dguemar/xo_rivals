@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:xo_rivals/constantes/constantes.dart';
 import '../constantes/app_assets.dart';
 import 'package:xo_rivals/screens/screens.dart';
 
@@ -59,7 +60,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                 ),
                 //Image.asset(AppAssets.logo, height: 110,),
                 Text(
-                  'Configura tu partida',
+                  AppTextos.get(widget.idioma, 'configura_partida'),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -85,7 +86,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Jugador 1',
+                              AppTextos.get(widget.idioma, 'jugador_1'),
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
@@ -94,18 +95,18 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                             SizedBox(height: 10,),
                             TextFormField(
                               decoration: InputDecoration(
-                                hintText: 'Nombre del Jugador 1'
+                                hintText: AppTextos.get(widget.idioma, 'nombre_j1')
                               ),
                               onChanged: (value) => formValues['nombreJ1'] = value,
                               validator: (value) {
                                 if(value!.isEmpty){
-                                  return 'Introduce un nombre';
+                                  return AppTextos.get(widget.idioma, 'introduce_nombre');
                                 }
                               },
                             ),
                             SizedBox(height: 10,),
                             Text(
-                              'Elige tu avatar',
+                              AppTextos.get(widget.idioma, 'elige_avatar'),
                               style: TextStyle(fontSize: 14),
                             ),
                             SizedBox(height: 10,),
@@ -156,7 +157,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.contraIA ? 'Oponente IA' : 'Jugador 2',
+                              widget.contraIA ? AppTextos.get(widget.idioma, 'oponente_ia') : AppTextos.get(widget.idioma, 'jugador_2'),
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
@@ -164,22 +165,22 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                             ),
                             SizedBox(height: 10,),
                             if(widget.contraIA)
-                              Text('La IA jugará automáticamente')
+                              Text(AppTextos.get(widget.idioma, 'ia_automatica'))
                             else
                               TextFormField(
                                 decoration: InputDecoration(
-                                  hintText: 'Nombre del Jugador 2'
+                                  hintText: AppTextos.get(widget.idioma, 'nombre_j2')
                                 ),
                                 onChanged: (value) => formValues['nombreJ2'] = value,
                                 validator: (value) {
                                   if(value!.isEmpty){
-                                    return 'Introduce un nombre';
+                                    return AppTextos.get(widget.idioma, 'introduce_nombre');
                                   }
                                 },
                               ),
                             SizedBox(height: 10,),
                             Text(
-                              'Elige tu avatar',
+                              AppTextos.get(widget.idioma, 'elige_avatar'),
                               style: TextStyle(fontSize: 14),
                             ),
                             SizedBox(height: 10,),
@@ -226,7 +227,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Mapa',
+                              AppTextos.get(widget.idioma, 'mapa'),
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
@@ -275,7 +276,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               ),));
                             }
                           },
-                          child: const Text('Comenzar juego'),
+                          child: Text(AppTextos.get(widget.idioma, 'comenzar_juego')),
                         ),
                       ),
                     ],

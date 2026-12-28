@@ -12,7 +12,7 @@ class AppTextos {
       'dificil': 'Difícil',
 
       // Configuración
-      'ajustes': 'Ajustes',
+      'configuracion': 'Configuración',
       'tema_app': 'Tema',
       'claro': 'Claro',
       'oscuro': 'Oscuro',
@@ -53,7 +53,7 @@ class AppTextos {
       'dificil': 'Hard',
 
       // Configuración
-      'ajustes': 'Settings',
+      'configuracion': 'Settings',
       'tema_app': 'App theme',
       'claro': 'Light',
       'oscuro': 'Dark',

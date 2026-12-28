@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Image.asset(AppAssets.logo, height: 200,),
               SizedBox(height: 30,),
               Text(
-                'Selecciona el modo de juego',
+                AppTextos.get(widget.idioma, 'selecciona_modo'),
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Icon(Icons.sports_esports, size: 30,),
                       SizedBox(width: 10,),
-                      Text('Dos jugadores')
+                      Text(AppTextos.get(widget.idioma, 'dos_jugadores'))
                     ],
                   ),
                 ),
@@ -80,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Icon(Icons.memory, size: 30,),
                       SizedBox(width: 10,),
-                      Text('Contra la IA')
+                      Text(AppTextos.get(widget.idioma, 'contra_ia'))
                     ],
                   ),
                   style: mostrarDificultad ? ElevatedButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.25)) : null,
@@ -101,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Nivel de dificultad',
+                          AppTextos.get(widget.idioma, 'nivel_dificultad'),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         SizedBox(height: 5,),
                         Text(
-                          'Elige la dificultad para comenzar a jugar',
+                          AppTextos.get(widget.idioma, 'elige_dificultad'),
                           style: TextStyle(
                             fontSize: 13,
                           ),
@@ -122,15 +122,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             segments: [
                               ButtonSegment<String>(
                                 value: 'facil',
-                                label: Text('Fácil')
+                                label: Text(AppTextos.get(widget.idioma, 'facil'))
                               ),
                               ButtonSegment<String>(
                                 value: 'medio',
-                                label: Text('Medio')
+                                label: Text(AppTextos.get(widget.idioma, 'medio'),)
                               ),
                               ButtonSegment<String>(
                                 value: 'dificil',
-                                label: Text('Difícil')
+                                label: Text(AppTextos.get(widget.idioma, 'dificil'))
                               ),
                             ], 
                             selected: <String>{dificultad},
