@@ -260,10 +260,10 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
       builder: (context) {
         return AlertDialog(
           alignment: Alignment.bottomCenter,
-          backgroundColor: Colors.black,
+          backgroundColor: Theme.of(context).cardColor.withValues(alpha: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Colors.white, width: 1.5),
+            side: BorderSide(color: Theme.of(context).dividerColor, width: 1.5),
           ),
           insetPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
           contentPadding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
@@ -272,8 +272,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(avatar, height: 100,),
-              Text('¡Tenemos un ganador!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 25)),
-              Text('$nombre ha ganado en $intentos movimientos', style: TextStyle(color: Colors.white,))
+              Text('¡Tenemos un ganador!', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25)),
+              Text('$nombre ha ganado en $intentos movimientos',)
             ],
           ),
           actions: [
@@ -348,9 +348,9 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.70),
+                  color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white, width: 1.5),
+                  border: Border.all(color: Theme.of(context).dividerColor, width: 1.5),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -366,7 +366,6 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white
                       ),
                     )
                   ],
@@ -425,14 +424,17 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                         }
                       },
                       backgroundColor: casillasGanadoras.contains(index)
-                          ? Colors.green.withValues(alpha: 0.70)
-                          : Colors.black.withValues(alpha: 0.50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        side: casillasGanadoras.contains(index)
-                          ? BorderSide(color: Colors.white, width: 2.5,)
-                          : BorderSide(color: Colors.white70, width: 1.5,)
-                      ),
+                        ? Colors.green.withValues(alpha: 0.70)
+                        : null,
+                      shape: casillasGanadoras.contains(index)
+                        ? RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: BorderSide(
+                              color: Theme.of(context).dividerColor,
+                              width: 2.5,
+                            ),
+                          )
+                        : null,
                       child: tablero[index]==null 
                         ? null 
                         : Padding(

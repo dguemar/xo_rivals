@@ -3,8 +3,10 @@ import 'package:xo_rivals/constantes/constantes.dart';
 import 'package:xo_rivals/screens/screens.dart';
 
 class HomeScreen extends StatefulWidget {
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeChanged;
    
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({Key? key, required this.themeMode, required this.onThemeChanged}) : super(key: key);
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -14,6 +16,61 @@ class _HomeScreenState extends State<HomeScreen> {
   bool mostrarDificultad=false;
   String dificultad='medio';
 
+  void mostrarAjustes() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        // Variable local para que el SegmentedButton se actualice dentro del diálogo, por eso se usa StatefulBuilder
+        ThemeMode seleccion = widget.themeMode;
+
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: const Text('Configuración'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Tema'),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<ThemeMode>(
+                      segments: const [
+                        ButtonSegment<ThemeMode>(
+                          value: ThemeMode.light,
+                          label: Text('Claro'),
+                        ),
+                        ButtonSegment<ThemeMode>(
+                          value: ThemeMode.dark,
+                          label: Text('Oscuro'),
+                        ),
+                      ],
+                      selected: <ThemeMode>{seleccion},
+                      onSelectionChanged: (Set<ThemeMode> newSelection) {
+                        setDialogState(() {
+                          seleccion = newSelection.first;
+                        });
+                        // Llamamos a la función que nos pasó main.dart
+                        widget.onThemeChanged(seleccion);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cerrar'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
@@ -21,7 +78,10 @@ class _HomeScreenState extends State<HomeScreen> {
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppAssets.homeDark), fit: BoxFit.cover)
+          image: DecorationImage(
+            image: AssetImage(widget.themeMode==ThemeMode.dark ? AppAssets.homeDark : AppAssets.homeLight), 
+            fit: BoxFit.cover
+          )
         ),
         child: SafeArea(
           child: Column(
@@ -30,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => {}, 
+                    onPressed: () => mostrarAjustes(), 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)
@@ -44,7 +104,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white
                 ),
               ),
               SizedBox(height: 20,),
@@ -86,9 +145,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: double.infinity,
                     padding: EdgeInsets.all(15),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.55),
+                      color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white, width: 1.5),
+                      border: Border.all(color: Theme.of(context).dividerColor, width: 1.5),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +157,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Colors.white
                           ),
                         ),
                         SizedBox(height: 5,),
@@ -106,7 +164,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           'Elige la dificultad para comenzar a jugar',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Colors.white
                           ),
                         ),
                         SizedBox(height: 15,),
@@ -147,12 +204,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 dificultad = 'medio';
                               });
                             },
-                            style: SegmentedButton.styleFrom(
-                              selectedBackgroundColor: Colors.white.withValues(alpha: 0.25),
-                              selectedForegroundColor: Colors.white,
-                              foregroundColor: Colors.white,
-                              side: const BorderSide(color: Colors.white),
-                            )
                           ),
                         )
                       ],

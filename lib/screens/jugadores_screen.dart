@@ -32,7 +32,10 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppAssets.setupDark), fit: BoxFit.cover)
+          image: DecorationImage(
+            image: AssetImage(Theme.of(context).brightness==Brightness.dark ? AppAssets.setupDark : AppAssets.setupLight), 
+          fit: BoxFit.cover
+        )
         ),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -55,7 +58,6 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white
                   ),
                 ),
                 SizedBox(height: 15,),
@@ -70,9 +72,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.40),
+                          color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(15),
-                          border: Border.all(color: Colors.white, width: 1.5),
+                          border: Border.all(color: Theme.of(context).dividerColor, width: 1.5),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +84,6 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
                               ),
                             ),
                             SizedBox(height: 10,),
@@ -100,7 +101,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                             SizedBox(height: 10,),
                             Text(
                               'Elige tu avatar',
-                              style: TextStyle(fontSize: 14, color: Colors.white70),
+                              style: TextStyle(fontSize: 14),
                             ),
                             SizedBox(height: 10,),
                             Row(
@@ -142,9 +143,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.40),
+                          color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(15),
-                          border: Border.all(color: Colors.white, width: 1.5),
+                          border: Border.all(color: Theme.of(context).dividerColor, width: 1.5),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,7 +155,6 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
                               ),
                             ),
                             SizedBox(height: 10,),
@@ -175,7 +175,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                             SizedBox(height: 10,),
                             Text(
                               'Elige tu avatar',
-                              style: TextStyle(fontSize: 14, color: Colors.white70),
+                              style: TextStyle(fontSize: 14),
                             ),
                             SizedBox(height: 10,),
                             Row(
@@ -213,9 +213,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.40),
+                          color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(15),
-                          border: Border.all(color: Colors.white, width: 1.5),
+                          border: Border.all(color: Theme.of(context).dividerColor, width: 1.5),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,7 +225,6 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
                               ),
                             ),
                             SizedBox(height: 10,),
