@@ -6,8 +6,10 @@ import 'package:xo_rivals/widgets/widgets.dart';
 class HomeScreen extends StatefulWidget {
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeChanged;
+  final String idioma;
+  final ValueChanged<String> onIdiomaChanged;
    
-  const HomeScreen({Key? key, required this.themeMode, required this.onThemeChanged}) : super(key: key);
+  const HomeScreen({Key? key, required this.themeMode, required this.onThemeChanged, required this.idioma, required this.onIdiomaChanged}) : super(key: key);
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -36,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => mostrarDialogoConfig(context, themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged), 
+                    onPressed: () => mostrarDialogoConfig(context, themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged, idioma: widget.idioma, onIdiomaChanged: widget.onIdiomaChanged), 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)
@@ -56,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged))), 
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged, idioma: widget.idioma, onIdiomaChanged: widget.onIdiomaChanged))), 
                   child: Row(
                     children: [
                       Icon(Icons.sports_esports, size: 30,),
@@ -139,10 +141,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                 context, 
                                 MaterialPageRoute(
                                   builder: (context) => JugadoresScreen(
+                                    themeMode: widget.themeMode, 
+                                    onThemeChanged: widget.onThemeChanged,
+                                    idioma: widget.idioma, 
+                                    onIdiomaChanged: widget.onIdiomaChanged,
                                     contraIA: true, 
                                     dificultad: seleccionada,
-                                    themeMode: widget.themeMode, 
-                                    onThemeChanged: widget.onThemeChanged
                                   ),
                                 ),
                               );

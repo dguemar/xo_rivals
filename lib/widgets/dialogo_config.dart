@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:xo_rivals/constantes/constantes.dart';
 
-void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, required ValueChanged<ThemeMode> onThemeChanged,}) {
+void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, required ValueChanged<ThemeMode> onThemeChanged, required String idioma, required ValueChanged<String> onIdiomaChanged}) {
     // Variable local para que el SegmentedButton se actualice dentro del diálogo, por eso se usa StatefulBuilder
         ThemeMode seleccion = themeMode;
+        String idiomaSeleccionado = idioma;
     
     showDialog(
       context: context,
@@ -40,6 +42,31 @@ void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, r
                         onThemeChanged(seleccion);
                       },
                     ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(AppTextos.get(idiomaSeleccionado, 'idioma')),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment<String>(
+                          value: 'es',
+                          label: Text('Español'),
+                        ),
+                        ButtonSegment<String>(
+                          value: 'en',
+                          label: Text('English'),
+                        ),
+                      ],
+                      selected: <String>{idiomaSeleccionado},
+                      onSelectionChanged: (Set<String> newSelection) {
+                        setDialogState(() {
+                          idiomaSeleccionado = newSelection.first;
+                        });
+                        onIdiomaChanged(idiomaSeleccionado);
+                      },
+                      )
                   ),
                 ],
               ),

@@ -6,11 +6,13 @@ import 'package:xo_rivals/screens/screens.dart';
 class JugadoresScreen extends StatefulWidget {
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeChanged;
+  final String idioma;
+  final ValueChanged<String> onIdiomaChanged;
   final bool contraIA;
   final String dificultad;
   
    
-  const JugadoresScreen({Key? key, required this.themeMode, required this.onThemeChanged, this.contraIA=false, this.dificultad='medio'}) : super(key: key);
+  const JugadoresScreen({Key? key, required this.themeMode, required this.onThemeChanged, required this.idioma, required this.onIdiomaChanged, this.contraIA=false, this.dificultad='medio'}) : super(key: key);
 
   @override
   State<JugadoresScreen> createState() => _JugadoresScreenState();
@@ -261,6 +263,8 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                               Navigator.push(context, MaterialPageRoute(builder: (context) => JuegoScreen(
                                 themeMode: widget.themeMode, 
                                 onThemeChanged: widget.onThemeChanged,
+                                idioma: widget.idioma, 
+                                onIdiomaChanged: widget.onIdiomaChanged,
                                 nombreJ1: formValues['nombreJ1']!, 
                                 avatarJ1: formValues['avatarJ1']!, 
                                 nombreJ2: widget.contraIA ? 'IA' : formValues['nombreJ2']!, 

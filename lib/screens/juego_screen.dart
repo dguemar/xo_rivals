@@ -7,6 +7,8 @@ import 'package:xo_rivals/widgets/widgets.dart';
 class JuegoScreen extends StatefulWidget {
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeChanged;
+  final String idioma;
+  final ValueChanged<String> onIdiomaChanged;
   final String nombreJ1;
   final String avatarJ1;
   final String nombreJ2;
@@ -15,7 +17,7 @@ class JuegoScreen extends StatefulWidget {
   final bool contraIA;
   final String dificultad;
    
-  const JuegoScreen({Key? key, required this.themeMode, required this.onThemeChanged, required this.nombreJ1, required this.avatarJ1, required this.nombreJ2, required this.avatarJ2, required this.mapaFondo, required this.contraIA, required this.dificultad}) : super(key: key);
+  const JuegoScreen({Key? key, required this.themeMode, required this.onThemeChanged, required this.idioma, required this.onIdiomaChanged, required this.nombreJ1, required this.avatarJ1, required this.nombreJ2, required this.avatarJ2, required this.mapaFondo, required this.contraIA, required this.dificultad}) : super(key: key);
 
   @override
   State<JuegoScreen> createState() => _JuegoScreenState();
@@ -35,7 +37,6 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
   late Animation<double> _blinkAnimation;
 
   void turnoIA() {
-    print('Dificultad actual: "${widget.dificultad}"');
     Future.delayed(const Duration(milliseconds: 1000), () {
       // Si saliste de la pantalla o ya hay ganador, no hacemos nada
       if (!mounted || casillasGanadoras.isNotEmpty) return;
@@ -340,7 +341,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => mostrarDialogoConfig(context, themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged), 
+                    onPressed: () => mostrarDialogoConfig(context, themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged, idioma: widget.idioma, onIdiomaChanged: widget.onIdiomaChanged), 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)

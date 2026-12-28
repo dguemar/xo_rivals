@@ -15,10 +15,17 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   ThemeMode _themeMode = ThemeMode.dark;
+  String _idioma = 'es';
 
   void _cambiarTema(ThemeMode mode) {
     setState(() {
       _themeMode = mode;
+    });
+  }
+
+  void _cambiarIdioma(String nuevoIdioma) {
+    setState(() {
+      _idioma = nuevoIdioma;
     });
   }
 
@@ -30,7 +37,7 @@ class _MyAppState extends State<MyApp> {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: _themeMode,
-      home: HomeScreen(themeMode: _themeMode,onThemeChanged: _cambiarTema,),
+      home: HomeScreen(themeMode: _themeMode,onThemeChanged: _cambiarTema, idioma: _idioma, onIdiomaChanged: _cambiarIdioma,),
     );
   }
 }
