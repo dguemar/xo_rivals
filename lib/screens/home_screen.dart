@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
 import 'package:xo_rivals/screens/screens.dart';
+import 'package:xo_rivals/widgets/widgets.dart';
 
 class HomeScreen extends StatefulWidget {
   final ThemeMode themeMode;
@@ -15,61 +16,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   bool mostrarDificultad=false;
   String dificultad='medio';
-
-  void mostrarAjustes() {
-    showDialog(
-      context: context,
-      builder: (context) {
-        // Variable local para que el SegmentedButton se actualice dentro del diálogo, por eso se usa StatefulBuilder
-        ThemeMode seleccion = widget.themeMode;
-
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              title: const Text('Configuración'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Tema'),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: SegmentedButton<ThemeMode>(
-                      segments: const [
-                        ButtonSegment<ThemeMode>(
-                          value: ThemeMode.light,
-                          label: Text('Claro'),
-                        ),
-                        ButtonSegment<ThemeMode>(
-                          value: ThemeMode.dark,
-                          label: Text('Oscuro'),
-                        ),
-                      ],
-                      selected: <ThemeMode>{seleccion},
-                      onSelectionChanged: (Set<ThemeMode> newSelection) {
-                        setDialogState(() {
-                          seleccion = newSelection.first;
-                        });
-                        // Llamamos a la función que nos pasó main.dart
-                        widget.onThemeChanged(seleccion);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Cerrar'),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => mostrarAjustes(), 
+                    onPressed: () => mostrarDialogoConfig(context, themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged), 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)
@@ -110,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen())), 
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => JugadoresScreen(themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged))), 
                   child: Row(
                     children: [
                       Icon(Icons.sports_esports, size: 30,),
@@ -195,6 +141,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   builder: (context) => JugadoresScreen(
                                     contraIA: true, 
                                     dificultad: seleccionada,
+                                    themeMode: widget.themeMode, 
+                                    onThemeChanged: widget.onThemeChanged
                                   ),
                                 ),
                               );

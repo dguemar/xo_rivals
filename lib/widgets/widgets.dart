@@ -1,0 +1,1 @@
+export 'package:xo_rivals/widgets/dialogo_config.dart';

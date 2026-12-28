@@ -4,10 +4,13 @@ import 'package:xo_rivals/screens/screens.dart';
 
 
 class JugadoresScreen extends StatefulWidget {
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeChanged;
   final bool contraIA;
   final String dificultad;
+  
    
-  const JugadoresScreen({Key? key, this.contraIA=false, this.dificultad='medio'}) : super(key: key);
+  const JugadoresScreen({Key? key, required this.themeMode, required this.onThemeChanged, this.contraIA=false, this.dificultad='medio'}) : super(key: key);
 
   @override
   State<JugadoresScreen> createState() => _JugadoresScreenState();
@@ -33,7 +36,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
         height: double.infinity,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(Theme.of(context).brightness==Brightness.dark ? AppAssets.setupDark : AppAssets.setupLight), 
+            image: AssetImage(widget.themeMode== ThemeMode.dark ? AppAssets.setupDark : AppAssets.setupLight), 
           fit: BoxFit.cover
         )
         ),
@@ -256,6 +259,8 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
                               Navigator.push(context, MaterialPageRoute(builder: (context) => JuegoScreen(
+                                themeMode: widget.themeMode, 
+                                onThemeChanged: widget.onThemeChanged,
                                 nombreJ1: formValues['nombreJ1']!, 
                                 avatarJ1: formValues['avatarJ1']!, 
                                 nombreJ2: widget.contraIA ? 'IA' : formValues['nombreJ2']!, 

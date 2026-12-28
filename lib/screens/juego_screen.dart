@@ -2,8 +2,11 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
+import 'package:xo_rivals/widgets/widgets.dart';
 
 class JuegoScreen extends StatefulWidget {
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeChanged;
   final String nombreJ1;
   final String avatarJ1;
   final String nombreJ2;
@@ -12,7 +15,7 @@ class JuegoScreen extends StatefulWidget {
   final bool contraIA;
   final String dificultad;
    
-  const JuegoScreen({Key? key, required this.nombreJ1, required this.avatarJ1, required this.nombreJ2, required this.avatarJ2, required this.mapaFondo, required this.contraIA, required this.dificultad}) : super(key: key);
+  const JuegoScreen({Key? key, required this.themeMode, required this.onThemeChanged, required this.nombreJ1, required this.avatarJ1, required this.nombreJ2, required this.avatarJ2, required this.mapaFondo, required this.contraIA, required this.dificultad}) : super(key: key);
 
   @override
   State<JuegoScreen> createState() => _JuegoScreenState();
@@ -337,7 +340,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    onPressed: () => {}, 
+                    onPressed: () => mostrarDialogoConfig(context, themeMode: widget.themeMode, onThemeChanged: widget.onThemeChanged), 
                     icon: Icon(Icons.settings, size: 40,)
                   ),
                   SizedBox(width: 5,)
