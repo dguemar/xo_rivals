@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
-import '../constantes/app_assets.dart';
 import 'package:xo_rivals/screens/screens.dart';
 
 
@@ -49,6 +48,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
+                // -----------------------------------------------------------------------------------------------------------------------------------
+                // Cabecera (Botón atrás + Logo)
+                // -----------------------------------------------------------------------------------------------------------------------------------
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -60,7 +62,7 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                     SizedBox(width: 40,)
                   ],
                 ),
-                //Image.asset(AppAssets.logo, height: 110,),
+
                 Text(
                   AppTextos.get(widget.idioma, 'configura_partida'),
                   style: TextStyle(
@@ -68,14 +70,16 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+
                 SizedBox(height: 15,),
+
                 Form(
                   key: formKey,
                   child: Column(
                     children: [
-                      //-------------------------------------------------------------------------------------------------------------------
-                      //Tarjeta Jugador 1
-                      //-------------------------------------------------------------------------------------------------------------------
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+                      // Tarjeta Jugador 1
+                      // -----------------------------------------------------------------------------------------------------------------------------------
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
@@ -94,7 +98,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+
                             SizedBox(height: 10,),
+
                             TextFormField(
                               decoration: InputDecoration(
                                 hintText: AppTextos.get(widget.idioma, 'nombre_j1')
@@ -106,12 +112,16 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                 }
                               },
                             ),
+
                             SizedBox(height: 10,),
+
                             Text(
                               AppTextos.get(widget.idioma, 'elige_avatar'),
                               style: TextStyle(fontSize: 14),
                             ),
+
                             SizedBox(height: 10,),
+
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -144,9 +154,10 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
 
                       SizedBox(height: 15,),
 
-                      //-------------------------------------------------------------------------------------------------------------------
-                      //Tarjeta Jugador 2
-                      //-------------------------------------------------------------------------------------------------------------------
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+                      // Tarjeta Jugador 2
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+                      
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
@@ -165,7 +176,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+
                             SizedBox(height: 10,),
+
                             if(widget.contraIA)
                               Text(AppTextos.get(widget.idioma, 'ia_automatica'))
                             else
@@ -180,12 +193,16 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                   }
                                 },
                               ),
+
                             SizedBox(height: 10,),
+
                             Text(
                               AppTextos.get(widget.idioma, 'elige_avatar'),
                               style: TextStyle(fontSize: 14),
                             ),
+
                             SizedBox(height: 10,),
+
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -214,9 +231,11 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                         ),
                       ),
                       SizedBox(height: 15,),
-                      //-------------------------------------------------------------------------------------------------------------------
-                      //Tarjeta Mapas
-                      //-------------------------------------------------------------------------------------------------------------------
+                      
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+                      // Tarjeta Mapas
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+                      
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(14),
@@ -235,7 +254,9 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+
                             SizedBox(height: 10,),
+
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -257,7 +278,13 @@ class _JugadoresScreenState extends State<JugadoresScreen> {
                           ],
                         ),
                       ),
+
                       SizedBox(height: 10,),
+
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+                      // Botón Comenzar Juego
+                      // -----------------------------------------------------------------------------------------------------------------------------------
+
                       Padding(
                         padding: const EdgeInsets.all(10),
                         child: TextButton(
