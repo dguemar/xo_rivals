@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:xo_rivals/constantes/constantes.dart';
 import 'package:xo_rivals/utilidades/utilidades.dart';
@@ -37,32 +35,36 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
   late AnimationController _blinkController;
   late Animation<double> _blinkAnimation;
 
+
+
   void turnoIA() {
-  Future.delayed(const Duration(milliseconds: 1000), () {
-    if (!mounted || casillasGanadoras.isNotEmpty) return;
+    Future.delayed(const Duration(milliseconds: 1000), () {
+      if (!mounted || casillasGanadoras.isNotEmpty) return;
 
-    final int index = IAJuego.calcularMovimiento(
-      tablero: tablero,
-      fichasJ1: fichasJ1,
-      fichasJ2: fichasJ2,
-      dificultad: widget.dificultad,
-    );
+      final int index = IAJuego.calcularMovimiento(
+        tablero: tablero,
+        fichasJ1: fichasJ1,
+        fichasJ2: fichasJ2,
+        dificultad: widget.dificultad,
+      );
 
-    if (fichasJ2.length == 3) {
-      tablero[fichasJ2[0]] = null;
-      fichasJ2.removeAt(0);
-    }
-    tablero[index] = 2;
-    fichasJ2.add(index);
-    intentosJ2++;
+      if (fichasJ2.length == 3) {
+        tablero[fichasJ2[0]] = null;
+        fichasJ2.removeAt(0);
+      }
+      tablero[index] = 2;
+      fichasJ2.add(index);
+      intentosJ2++;
 
-    compruebaGanador();
-    if (casillasGanadoras.isEmpty) {
-      turno = true;
-    }
-    setState(() {});
-  });
-}
+      compruebaGanador();
+      if (casillasGanadoras.isEmpty) {
+        turno = true;
+      }
+      setState(() {});
+    });
+  }
+
+
 
   @override
   void initState() {
@@ -72,7 +74,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
       duration: const Duration(milliseconds: 700),
     )..repeat(reverse: true); // Va de opaco a transparente y vuelve en bucle
 
-    // Va suavemente de opaco (1.0) a semitransparente (0.35)
+    // Va suavemente de opaco (1.0) a semitransparente (0.20)
     _blinkAnimation = Tween<double>(begin: 1.0, end: 0.20).animate(
       CurvedAnimation(
         parent: _blinkController,
@@ -81,11 +83,16 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
     );
   }
 
+
+
   @override
   void dispose() {
     _blinkController.dispose();
     super.dispose();
   }
+
+
+
 
   bool parpadea(int index) {
     if(casillasGanadoras.isNotEmpty) return false;
@@ -93,6 +100,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
     if(!turno && fichasJ2.length == 3 && fichasJ2[0] == index) return true;
     return false;
   }
+
+
 
   void compruebaGanador(){
     int ganador=0;
@@ -116,6 +125,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
       }
     }
   }
+
+
 
   void mostrarGanador(String nombre, String avatar){
     int intentos;
@@ -182,6 +193,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
     );
   }
 
+
+
   void reiniciar(){
     tablero=[null, null, null, null, null, null, null, null, null];
     turno=true;
@@ -192,6 +205,8 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
     intentosJ2=0;
     setState(() {});
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -208,6 +223,9 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
         child: SafeArea(
           child: Column(
             children: [
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Cabecera (Botón de ajustes + Logo)
+              // -----------------------------------------------------------------------------------------------------------------------------------
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -218,8 +236,15 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                   SizedBox(width: 5,)
                 ],
               ),
+
               Image.asset(AppAssets.logo, height: 100,),
+
               SizedBox(height: 20,),
+
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Indicador de turno
+              // -----------------------------------------------------------------------------------------------------------------------------------
+
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                 decoration: BoxDecoration(
@@ -235,7 +260,9 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                       backgroundColor: Colors.transparent,
                       backgroundImage: AssetImage(avatarActual),
                     ),
+
                     SizedBox(width: 10,),
+
                     Text(
                       '${AppTextos.get(widget.idioma, 'turno_de')} $jugadorActual',
                       style: TextStyle(
@@ -246,10 +273,13 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                   ],
                 ),
               ),
+
               SizedBox(height: 10,),
-              //-------------------------------------------------------------------------------------------------------------------
+              
+              // -----------------------------------------------------------------------------------------------------------------------------------
               //Tablero
-              //-------------------------------------------------------------------------------------------------------------------
+              // -----------------------------------------------------------------------------------------------------------------------------------
+
               AspectRatio( //Obliga a que todo lo que tenga dentro mantenga la misma proporción
                 aspectRatio: 1, //El ancho es igual que el alto, guarda proporción 1:1 en cualquier tamaño de pantalla.
                 child: GridView.builder(
@@ -325,6 +355,11 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                   },
                 ),
               ),
+
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Botones inferiores (Reiniciar / Volver al menú)
+              // -----------------------------------------------------------------------------------------------------------------------------------
+
               Padding(
                 padding: const EdgeInsets.all(10),
                 child: Row(
@@ -336,6 +371,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                         child: Text(AppTextos.get(widget.idioma, 'reiniciar_juego'))
                       )
                     ),
+
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () => Navigator.pop(context), 
