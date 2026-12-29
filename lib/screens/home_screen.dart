@@ -34,6 +34,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: SafeArea(
           child: Column(
             children: [
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Cabecera y Botón de ajustes
+              // -----------------------------------------------------------------------------------------------------------------------------------
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -44,9 +47,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(width: 5,)
                 ],
               ),
+
               SizedBox(height: 30,),
+
               Image.asset(AppAssets.logo, height: 200,),
+
               SizedBox(height: 30,),
+
               Text(
                 AppTextos.get(widget.idioma, 'selecciona_modo'),
                 style: TextStyle(
@@ -54,7 +61,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
+
               SizedBox(height: 20,),
+
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Botón 2 Jugadores
+              // -----------------------------------------------------------------------------------------------------------------------------------
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
@@ -68,7 +81,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
+
               SizedBox(height: 14,),
+
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Botón Contra la IA
+              // -----------------------------------------------------------------------------------------------------------------------------------
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ElevatedButton(
@@ -86,6 +105,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: mostrarDificultad ? ElevatedButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.25)) : null,
                 ),
               ),
+
+              // -----------------------------------------------------------------------------------------------------------------------------------
+              // Selector de dificultad (visible al pulsar "Contra la IA")
+              // -----------------------------------------------------------------------------------------------------------------------------------
+
               if(mostrarDificultad) ...[
                 Padding(
                   padding: const EdgeInsets.all(10),
@@ -107,7 +131,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+
                         SizedBox(height: 5,),
+
                         Text(
                           AppTextos.get(widget.idioma, 'elige_dificultad'),
                           style: TextStyle(
@@ -115,6 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         SizedBox(height: 15,),
+                        
                         Container(
                           width: double.infinity,
                           child: SegmentedButton<String>(
