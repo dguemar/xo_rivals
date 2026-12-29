@@ -7,10 +7,13 @@ class AppTheme {
       brightness: Brightness.dark,
       cardColor: Colors.black.withValues(alpha: 0.45),
       dividerColor: Colors.white,
+
       textTheme: ThemeData.dark().textTheme.apply(
         bodyColor: Colors.white,
         displayColor: Colors.white,
       ),
+
+      // Botones "Comenzar juego" y "Reiniciar juego"
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           backgroundColor: Colors.white,
@@ -25,6 +28,8 @@ class AppTheme {
           ),
         ),
       ),
+
+      // Botones de modos de juego y "Volver al menú"
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.black.withValues(alpha: 0.40),
@@ -41,6 +46,8 @@ class AppTheme {
           ),
         ),
       ),
+
+      // Botones de ajustes y flecha atrás
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
           backgroundColor: Colors.black.withValues(alpha: 0.70),
@@ -51,6 +58,8 @@ class AppTheme {
           ),
         ),
       ),
+
+      // Botones segmentados de dificultad, tema e idioma
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           selectedBackgroundColor: Colors.white.withValues(alpha: 0.25),
@@ -59,6 +68,8 @@ class AppTheme {
           side: const BorderSide(color: Colors.white),
         ),
       ),
+
+      // Casillas del tablero 3x3
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: Colors.black.withValues(alpha: 0.50),
         shape: RoundedRectangleBorder(
@@ -66,6 +77,8 @@ class AppTheme {
           side: const BorderSide(color: Colors.white70, width: 1.5),
         ),
       ),
+
+      // Campos de texto (nombres de jugadores)
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.black.withValues(alpha: 0.40),
@@ -96,10 +109,13 @@ class AppTheme {
       brightness: Brightness.light,
       cardColor: Colors.white.withValues(alpha: 0.75),
       dividerColor: Colors.black,
+
       textTheme: ThemeData.light().textTheme.apply(
         bodyColor: Colors.black,
         displayColor: Colors.black,
       ),
+
+      // Botones "Comenzar juego" y "Reiniciar juego"
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           backgroundColor: Colors.black,
@@ -115,6 +131,8 @@ class AppTheme {
           ),
         ),
       ),
+
+      // Botones de modos de juego y "Volver al menú"
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.white.withValues(alpha: 0.70),
@@ -131,6 +149,8 @@ class AppTheme {
           ),
         ),
       ),
+
+      // Botones de ajustes y flecha atrás
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
           backgroundColor: Colors.white.withValues(alpha: 0.75),
@@ -141,6 +161,8 @@ class AppTheme {
           ),
         ),
       ),
+
+      // Botones segmentados de dificultad, tema e idioma
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           selectedBackgroundColor: Colors.black.withValues(alpha: 0.20),
@@ -149,6 +171,8 @@ class AppTheme {
           side: const BorderSide(color: Colors.black),
         ),
       ),
+
+      // Casillas del tablero 3x3
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: Colors.white.withValues(alpha: 0.70),
         shape: RoundedRectangleBorder(
@@ -156,6 +180,8 @@ class AppTheme {
           side: const BorderSide(color: Colors.black, width: 1.5),
         ),
       ),
+
+      // Campos de texto (nombres de jugadores)
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.75),

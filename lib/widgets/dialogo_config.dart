@@ -19,7 +19,9 @@ void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, r
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppTextos.get(idiomaSeleccionado, 'tema_app')),
+
                   const SizedBox(height: 12),
+
                   SizedBox(
                     width: double.infinity,
                     child: SegmentedButton<ThemeMode>(
@@ -28,6 +30,7 @@ void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, r
                           value: ThemeMode.light,
                           label: Text(AppTextos.get(idiomaSeleccionado, 'claro')),
                         ),
+
                         ButtonSegment<ThemeMode>(
                           value: ThemeMode.dark,
                           label: Text(AppTextos.get(idiomaSeleccionado, 'oscuro')),
@@ -43,9 +46,13 @@ void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, r
                       },
                     ),
                   ),
-                  const SizedBox(height: 20),
+
+                  SizedBox(height: 20),
+
                   Text(AppTextos.get(idiomaSeleccionado, 'idioma')),
-                  const SizedBox(height: 12),
+
+                  SizedBox(height: 12),
+
                   SizedBox(
                     width: double.infinity,
                     child: SegmentedButton<String>(
@@ -54,6 +61,7 @@ void mostrarDialogoConfig(BuildContext context, {required ThemeMode themeMode, r
                           value: 'es',
                           label: Text('Español'),
                         ),
+                        
                         ButtonSegment<String>(
                           value: 'en',
                           label: Text('English'),
