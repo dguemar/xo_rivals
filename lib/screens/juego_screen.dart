@@ -287,14 +287,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                   child: TextButton(
                     onPressed: () {
                       Navigator.pop(context);
-                      tablero= [null, null, null, null, null, null, null, null, null];
-                      turno=true;
-                      casillasGanadoras=[];
-                      fichasJ1=[];
-                      fichasJ2=[];
-                      intentosJ1=0;
-                      intentosJ2=0;
-                      setState(() {});
+                      reiniciar();
                     }, 
                     child: Text(AppTextos.get(widget.idioma, 'jugar_de_nuevo'))
                   ),
@@ -320,6 +313,17 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
         );
       },
     );
+  }
+
+  void reiniciar(){
+    tablero=[null, null, null, null, null, null, null, null, null];
+    turno=true;
+    casillasGanadoras=[];
+    fichasJ1=[];
+    fichasJ2=[];
+    intentosJ1=0;
+    intentosJ2=0;
+    setState(() {});
   }
 
   @override
@@ -461,16 +465,7 @@ class _JuegoScreenState extends State<JuegoScreen> with SingleTickerProviderStat
                   children: [
                     Expanded(
                       child: TextButton(
-                        onPressed:() {
-                          tablero= [null, null, null, null, null, null, null, null, null];
-                          turno=true;
-                          casillasGanadoras=[];
-                          fichasJ1=[];
-                          fichasJ2=[];
-                          intentosJ1=0;
-                          intentosJ2=0;
-                          setState(() {});
-                        },
+                        onPressed:() => reiniciar(),
                         child: Text(AppTextos.get(widget.idioma, 'reiniciar_juego'))
                       )
                     ),
